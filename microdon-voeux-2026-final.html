@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vœux 2026 - microDON</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        .screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gradient-bg {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #164194 0%, #39A8E5 100%);
+        }
+
+        .gradient-bg-success {
+            background: linear-gradient(135deg, #164194 0%, #39A8E5 50%, #A0ECB2 100%);
+        }
+
+        .floating-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            filter: blur(80px);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        .circle-1 {
+            top: 2.5rem;
+            right: 2.5rem;
+            width: 16rem;
+            height: 16rem;
+        }
+
+        .circle-2 {
+            bottom: 5rem;
+            left: 2.5rem;
+            width: 24rem;
+            height: 24rem;
+        }
+
+        .circle-3 {
+            top: 5rem;
+            right: 5rem;
+            width: 20rem;
+            height: 20rem;
+        }
+
+        .circle-4 {
+            bottom: 10rem;
+            left: 5rem;
+            width: 20rem;
+            height: 20rem;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+            50% {
+                transform: scale(1.05);
+                opacity: 0.7;
+            }
+        }
+
+        /* Fireworks animation - MEGA VERSION */
+        .firework {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        @keyframes fireworkExplosion {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+                box-shadow: 0 0 20px currentColor;
+            }
+            100% {
+                transform: translate(var(--x), var(--y)) scale(0.3);
+                opacity: 0;
+                box-shadow: 0 0 5px currentColor;
+            }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: white;
+            pointer-events: none;
+            animation: sparkleFloat 2s ease-out forwards;
+        }
+
+        @keyframes sparkleFloat {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-200px) scale(0);
+                opacity: 0;
+            }
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 2.5rem;
+            padding: 3rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            max-width: 56rem;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .emoji-circle {
+            width: 8rem;
+            height: 8rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            margin: 0 auto 2rem;
+            background: linear-gradient(135deg, #164194, #39A8E5);
+        }
+
+        .emoji-circle-outline {
+            background: white;
+            border: 5px solid #39A8E5;
+        }
+
+        h1 {
+            text-align: center;
+            font-weight: 900;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            color: #164194;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .title-gradient {
+            background: linear-gradient(135deg, #A0ECB2, #39A8E5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h2 {
+            text-align: center;
+            font-weight: 900;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: #164194;
+            margin-bottom: 3rem;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.25rem;
+            color: #164194;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .question-card {
+            background: linear-gradient(135deg, rgba(160, 236, 178, 0.3), rgba(57, 168, 229, 0.3));
+            border-radius: 1.5rem;
+            padding: 2rem;
+            margin: 2.5rem 0;
+        }
+
+        .question-text {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #164194;
+            line-height: 1.5;
+        }
+
+        .cta-button {
+            display: block;
+            margin: 0 auto;
+            padding: 1.25rem 3rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: white;
+            background: linear-gradient(135deg, #164194, #39A8E5);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+        }
+
+        .answer-button {
+            width: 100%;
+            padding: 1.5rem;
+            margin-bottom: 1.25rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #164194;
+            background: linear-gradient(135deg, rgba(57, 168, 229, 0.2), rgba(160, 236, 178, 0.2));
+            border: 3px solid transparent;
+            border-radius: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .answer-button:hover {
+            transform: scale(1.02);
+            border-color: #39A8E5;
+            background: linear-gradient(135deg, rgba(57, 168, 229, 0.3), rgba(160, 236, 178, 0.3));
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, rgba(160, 236, 178, 0.3), rgba(57, 168, 229, 0.3));
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            margin: 2.5rem 0;
+        }
+
+        .result-card-error {
+            background: linear-gradient(135deg, rgba(255, 171, 171, 0.3), rgba(246, 166, 255, 0.3));
+        }
+
+        .big-number {
+            font-weight: 900;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            color: #164194;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .counter-number {
+            display: inline-block;
+            font-weight: 900;
+            font-size: clamp(3rem, 7vw, 5rem);
+            background: linear-gradient(135deg, #A0ECB2, #39A8E5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        @keyframes numberPop {
+            0% {
+                transform: scale(0.8);
+                opacity: 0.5;
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .number-pop {
+            animation: numberPop 0.3s ease-out;
+        }
+
+        .thank-you {
+            text-align: center;
+            font-size: 1.25rem;
+            color: #164194;
+            margin: 1.5rem 0;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        .final-wish {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 900;
+            color: #f6a6ff;
+            margin-top: 1.5rem;
+        }
+
+        .confetti {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .confetti-coin {
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.8), inset -2px -2px 5px rgba(0,0,0,0.2);
+        }
+
+        .confetti-particle {
+            width: 10px;
+            height: 10px;
+        }
+
+        @keyframes confetti-explode {
+            0% {
+                transform: translate(0, 0) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+                transform: translate(var(--tx), var(--ty)) scale(1);
+            }
+            100% {
+                transform: translate(var(--tx), calc(var(--ty) + 100vh)) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .content-card {
+                padding: 2rem;
+                border-radius: 2rem;
+            }
+
+            .answer-button {
+                font-size: 1rem;
+                padding: 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div id="welcome-screen" class="screen">
+        <div class="gradient-bg"></div>
+        <div class="floating-circle circle-1"></div>
+        <div class="floating-circle circle-2"></div>
+        <div id="fireworks-container"></div>
+        
+        <div class="content-card">
+            <div class="emoji-circle">🎉</div>
+            
+            <h1 class="title-gradient">Meilleurs vœux 2026 !</h1>
+            
+            <p class="subtitle">
+                2025 a été une année extraordinaire grâce à votre engagement à nos côtés. Ensemble, nous avons multiplié les initiatives solidaires et créé un impact concret pour des milliers d'associations partout en France.
+            </p>
+            
+            <div class="question-card">
+                <p class="question-text">
+                    D'ailleurs, savez-vous quel prochain cap<br>
+                    va être franchi par microDON ?
+                </p>
+            </div>
+            
+            <button class="cta-button" onclick="showQuiz()">Découvrir →</button>
+        </div>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quiz-screen" class="screen hidden">
+        <div class="gradient-bg"></div>
+        <div class="floating-circle circle-3"></div>
+        <div class="floating-circle circle-4"></div>
+        
+        <div class="content-card">
+            <h2>Quel prochain cap va être<br>franchi par microDON ?</h2>
+            
+            <button class="answer-button" onclick="checkAnswer('50')">
+                50 millions d'euros collectés
+            </button>
+            <button class="answer-button" onclick="checkAnswer('90')">
+                90 millions d'euros collectés
+            </button>
+            <button class="answer-button" onclick="checkAnswer('100')">
+                100 millions d'euros collectés
+            </button>
+            <button class="answer-button" onclick="checkAnswer('200')">
+                200 millions d'euros collectés
+            </button>
+        </div>
+    </div>
+
+    <!-- Result Screen - Success -->
+    <div id="result-success" class="screen hidden">
+        <div class="gradient-bg gradient-bg-success"></div>
+        <div class="floating-circle circle-1"></div>
+        <div class="floating-circle circle-2"></div>
+        
+        <div class="content-card">
+            <div class="emoji-circle">🎊</div>
+            
+            <h1 style="font-size: clamp(3rem, 7vw, 5rem);">BRAVO !</h1>
+            
+            <div class="result-card">
+                <p class="big-number">
+                    BIENTÔT<br>
+                    <span class="counter-number" id="counter-success">0</span> MILLIONS D'EUROS !
+                </p>
+            </div>
+            
+            <p class="thank-you">
+                Ensemble, continuons de créer un impact solidaire concret.<br>
+                Merci pour votre confiance et votre engagement à nos côtés.
+            </p>
+            
+            <p class="final-wish">Belle année 2026 ! ✨</p>
+            
+            <button class="cta-button" onclick="window.open('https://vimeo.com/1153489325?share=copy&fl=sv&fe=ci', '_blank')" style="margin-top: 2rem; background: linear-gradient(135deg, #39A8E5, #A0ECB2);">
+                Découvrez notre vidéo récap 2025 🎥
+            </button>
+            
+            <button class="cta-button" onclick="restart()" style="margin-top: 1rem; background: linear-gradient(135deg, #164194, #39A8E5); font-size: 1rem; padding: 1rem 2rem;">
+                Recommencer
+            </button>
+        </div>
+    </div>
+
+    <!-- Result Screen - Error -->
+    <div id="result-error" class="screen hidden">
+        <div class="gradient-bg"></div>
+        <div class="floating-circle circle-1"></div>
+        <div class="floating-circle circle-2"></div>
+        
+        <div class="content-card">
+            <div class="emoji-circle emoji-circle-outline">😊</div>
+            
+            <h1 style="font-size: clamp(2.5rem, 6vw, 4rem);">Pas tout à fait !</h1>
+            
+            <div class="result-card result-card-error">
+                <p class="big-number" style="font-size: clamp(2rem, 5vw, 3.5rem);">
+                    C'est BIENTÔT<br>
+                    <span class="counter-number" id="counter-error">0</span> MILLIONS D'EUROS !
+                </p>
+            </div>
+            
+            <p class="thank-you">
+                Ensemble, continuons de créer un impact solidaire concret.<br>
+                Merci pour votre confiance et votre engagement à nos côtés.
+            </p>
+            
+            <p class="final-wish">Belle année 2026 ! ✨</p>
+            
+            <button class="cta-button" onclick="window.open('https://vimeo.com/1153489325?share=copy&fl=sv&fe=ci', '_blank')" style="margin-top: 2rem; background: linear-gradient(135deg, #39A8E5, #A0ECB2);">
+                Découvrez notre vidéo récap 2025 🎥
+            </button>
+            
+            <button class="cta-button" onclick="restart()" style="margin-top: 1rem; background: linear-gradient(135deg, #164194, #39A8E5); font-size: 1rem; padding: 1rem 2rem;">
+                Recommencer
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const colors = ['#FFD700', '#FFA500', '#FFED4E', '#F4C542', '#FFB347'];
+        const fireworkColors = ['#A0ECB2', '#39A8E5', '#FFD700', '#f6a6ff', '#ffabab'];
+
+        // Create MEGA fireworks on welcome screen
+        function createFirework() {
+            const container = document.getElementById('fireworks-container');
+            if (!container || container.offsetParent === null) return;
+
+            const startX = Math.random() * window.innerWidth;
+            const color = fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
+
+            // Create BIG explosion with MORE particles
+            for (let i = 0; i < 60; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'firework';
+                particle.style.left = startX + 'px';
+                particle.style.top = '30%';
+                particle.style.backgroundColor = color;
+                
+                const angle = (Math.PI * 2 * i) / 60;
+                const velocity = Math.random() * 200 + 100;
+                const x = Math.cos(angle) * velocity;
+                const y = Math.sin(angle) * velocity;
+                
+                particle.style.setProperty('--x', x + 'px');
+                particle.style.setProperty('--y', y + 'px');
+                particle.style.animation = `fireworkExplosion ${Math.random() * 0.5 + 1}s ease-out forwards`;
+                
+                container.appendChild(particle);
+                
+                setTimeout(() => particle.remove(), 2000);
+            }
+
+            // Add sparkles
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    sparkle.style.left = (startX + (Math.random() - 0.5) * 100) + 'px';
+                    sparkle.style.top = '30%';
+                    sparkle.style.backgroundColor = color;
+                    container.appendChild(sparkle);
+                    setTimeout(() => sparkle.remove(), 2000);
+                }, i * 20);
+            }
+        }
+
+        // Launch MULTIPLE fireworks at once
+        let fireworkInterval;
+        function startFireworks() {
+            // Launch 3 fireworks immediately
+            createFirework();
+            setTimeout(() => createFirework(), 200);
+            setTimeout(() => createFirework(), 400);
+            
+            // Then continue launching
+            fireworkInterval = setInterval(() => {
+                createFirework();
+                setTimeout(() => createFirework(), 300);
+                setTimeout(() => createFirework(), 600);
+            }, 1500);
+        }
+
+        function stopFireworks() {
+            if (fireworkInterval) {
+                clearInterval(fireworkInterval);
+            }
+        }
+
+        // Start fireworks when page loads
+        window.addEventListener('load', startFireworks);
+
+        function showQuiz() {
+            stopFireworks();
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+        }
+
+        function checkAnswer(answer) {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            
+            // Always create confetti (it's good news either way!)
+            createConfetti();
+            
+            if (answer === '100') {
+                document.getElementById('result-success').classList.remove('hidden');
+                setTimeout(() => animateCounter('counter-success'), 200);
+            } else {
+                document.getElementById('result-error').classList.remove('hidden');
+                setTimeout(() => animateCounter('counter-error'), 200);
+            }
+        }
+
+        function restart() {
+            document.getElementById('result-success').classList.add('hidden');
+            document.getElementById('result-error').classList.add('hidden');
+            document.getElementById('welcome-screen').classList.remove('hidden');
+            
+            // Reset counters
+            document.getElementById('counter-success').textContent = '0';
+            document.getElementById('counter-error').textContent = '0';
+            document.getElementById('counter-success').classList.remove('number-pop');
+            document.getElementById('counter-error').classList.remove('number-pop');
+            
+            // Clear confetti
+            document.querySelectorAll('.confetti').forEach(el => el.remove());
+            
+            // Restart fireworks
+            startFireworks();
+        }
+
+        function createConfetti() {
+            // Create explosion from center
+            for (let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti confetti-coin';
+                    
+                    // Random explosion direction
+                    const angle = (Math.PI * 2 * i) / 80;
+                    const velocity = Math.random() * 300 + 200;
+                    const tx = Math.cos(angle) * velocity;
+                    const ty = Math.sin(angle) * velocity - 200;
+                    
+                    confetti.style.left = '50%';
+                    confetti.style.top = '40%';
+                    confetti.style.setProperty('--tx', tx + 'px');
+                    confetti.style.setProperty('--ty', ty + 'px');
+                    confetti.style.animation = `confetti-explode ${Math.random() * 1 + 2.5}s ease-out forwards`;
+                    confetti.style.background = `linear-gradient(135deg, ${colors[Math.floor(Math.random() * colors.length)]}, #FFA500)`;
+                    
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 8);
+            }
+            
+            // Add falling confetti particles from top
+            for (let i = 0; i < 60; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti confetti-particle';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-20px';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.width = (Math.random() * 12 + 6) + 'px';
+                    confetti.style.height = confetti.style.width;
+                    confetti.style.animation = `confetti-fall ${Math.random() * 1.5 + 2}s ease-out forwards`;
+                    confetti.style.animationDelay = (Math.random() * 0.5) + 's';
+                    confetti.style.boxShadow = `0 0 10px ${colors[Math.floor(Math.random() * colors.length)]}`;
+                    
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 15);
+            }
+        }
+
+        function animateCounter(elementId) {
+            const counter = document.getElementById(elementId);
+            const duration = 800; // 0.8 seconds - HYPER RAPIDE!
+            const steps = 40;
+            const increment = 100 / steps;
+            let current = 0;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= 100) {
+                    current = 100;
+                    clearInterval(timer);
+                    counter.classList.add('number-pop');
+                }
+                counter.textContent = Math.floor(current);
+            }, duration / steps);
+        }
+    </script>
+</body>
+</html>
